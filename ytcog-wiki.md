@@ -1,4 +1,4 @@
-# ytcog wiki
+Details, details, details...
 
 ## Video/Download options
 
