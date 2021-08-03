@@ -82,62 +82,63 @@ object.updateOptions(newOptions);
 
 ## General object properties
 
-    object.status               The result of the last fetch(), continued() or download() operations: Either OK,NOK or ERROR
-    object.reason               The reason for status NOK or ERROR.
-    object.updated              Timestamp of last fetch.
-    object.data                 The raw YouTube data collected - a string or array of strings for search/channel results
+    object.status       (string) The result of the last fetch(), continued() or download() operations: Either OK,NOK or ERROR
+    object.reason       (string) The reason for status NOK or ERROR.
+    object.updated      (number) Timestamp of last fetch.
+    object.data         (string) or [(string)] The raw YouTube data fetched.
 
 ## Collected metadata and media properties
 
-    session.context             Information YouTube collects about you. Required by all innertube requests.
-    session.key                 The innertube api key. Required by all innertube requests. 
-    session.sts                 Signature timestamp of the current player. 
-    session.id_token            An identifier not currently used by ytcog but can be used for direct watch html requests as a 'x-youtube-identity-token' header.
-    session_token               A YouTube session identifier not currently used by ytcog but which is used in some direct post requests.
-    session.playerUrl           Url of the current player associated with the session. 
-    session.loggedIn            Boolean of whether you are considered to be logged in or out of YouTube. It is recommended to be logged in.
+    session.context     (object) Information YouTube collects about you. Required by all innertube requests.
+    session.key         (string) The innertube api key. Required by all innertube requests. 
+    session.sts         (string) Signature timestamp of the current player. 
+    session.id_token    (string) An identifier not currently used by ytcog but can be used for direct watch html requests as a 'x-youtube-identity-token' header.
+    session_token       (string) A YouTube session identifier not currently used by ytcog but which is used in some direct post requests.
+    session.playerUrl   (string) Url of the current player associated with the session. 
+    session.loggedIn    (boolean) Boolean of whether you are considered to be logged in or out of YouTube. It is recommended to be logged in.
 
-    search.videos               Array of video objects fetched by fetch() and continued() methods.
-    search.quantity             The number of video results collected
-    search.page                 The maximum page number of collected data.
+    search.videos       (array) Video class objects fetched by fetch() and continued() methods.
+    search.quantity     (number) The number of video results collected
+    search.page         (number) The maximum page number of collected data.
 
-    channel.videos              Array of video objects fetched by fetch() and continued() methods.
-    channel.views               Number of channel views
-    channel.subscribers         Number of subscribers
-    channel.joined              Timestamp of when the channel began
-    channel.profiled            Timestamp of last profile (order:'about') fetch
-    channel.latest              Timestamp of latest video published collected.
-    channel.author              Displayed name of channel
-    channel.description         Description of channel
-    channel.thumbnail           Thumbnail url of the channel logo
-    channel.country             Country of origin of channel
-    channel.tags                Array of tags to identify the channel contents
-    channel.quantity            The number of video results collected
-    channel.page                The maximum page number of collected data. 
+    channel.videos      ([Video]) Array of video objects fetched by fetch() and continued() methods.
+    channel.views       (number) Number of channel views
+    channel.subscribers (number) Number of subscribers
+    channel.joined      (number) Timestamp of when the channel began
+    channel.profiled    (number) Timestamp of last profile (order:'about') fetch
+    channel.latest      (number) Timestamp of latest video published collected.
+    channel.author      (string) Displayed name of channel
+    channel.description (string) Description of channel
+    channel.thumbnail   (string) Thumbnail url of the channel logo/avatar
+    channel.country     (string) Country of origin of the channel
+    channel.tags        ([strings]) Array of tags to identify the channel contents
+    channel.quantity    (number) The number of video results collected
+    channel.page        (number) The maximum page number of collected data. 
 
-    video.channel               The video's channel id
-    video.duration              The duration of the video in seconds.
-    video.expiry                The lifespan in seconds of the video streams collected
-    video.views                 The number of views received by the video
-    video.rating                The rating of the video (1 to 5)
-    video.published             Timestamp of published time (if known or 0)
-    video.downloaded            Timestamp of when you finished downloading the video (or 0).
-    video.canEmbed              The video csan be watched embedded on 3rd party html page.
-    video.isLive                The video is a live event.
-    video.title                 The title of the video.
-    video.category              The YouTube category of the video (ie sport, games, people & blogs etc.)
-    video.description           The description of the video.
-    video.author                The display name of the video author.
-    video.channelThumb          Thumbnail url of the channel logo
-    video.country               Country of origin of the channel
-    video.fn                    The filepath of the downloaded video (or an empty string)
-    video.keywords              An array of keywords to identify the video contents
-    video.storyBoards           A user friendly extraction of the storyboard images 
-    video.videoStreams          A user friendly extraction of the video streams with urls deciphered/encoded ready for download.
-    video.audioStreams          A user friendly extraction of the audio streams with urls deciphered/encoded ready for download.
-    video.formats               An array of the original json streams
-    video.cancelled             Whether you have cancelled the current download.
-    video.streamInfo            A convenient object that gives index numbers and concise stream information for easy stream selection.
-    video.hasMedia              A boolean to check if media streams are available.
-    video.timeToExpiry          The number of seconds left before the media streams expire.
+    video.channel       (string) The video's channel id
+    video.duration      (number) The duration of the video in seconds.
+    video.expiry        (number) The lifespan in seconds of the video streams collected
+    video.views         (number) The number of views received by the video
+    video.rating        (number) The rating of the video (1 to 5 or -1 if no ratings given)
+    video.published     (number) Timestamp of published time (if known or 0)
+    video.downloaded    (number) Timestamp of when you completed downloading the video (or 0).
+    video.canEmbed      (boolean) The video can be watched embedded on 3rd party html page.
+    video.isLive        (boolean) The video is a live event.
+    video.title         (string) The title of the video.
+    video.category      (string) The YouTube category of the video (ie sport, games, people & blogs etc.)
+    video.description   (string) The description of the video.
+    video.author        (string) The display name of the video author.
+    video.channelThumb  (string) Thumbnail url of the channel logo
+    video.country       (string) Country of origin of the channel
+    video.fn            (string) The filepath of the downloaded video (or an empty string)
+    video.keywords      ([string]) An array of keywords to identify the video contents
+    video.storyBoards   ([object]) A user friendly extraction of the storyboard images 
+    video.videoStreams  ([object]) A user friendly extraction of the video streams with urls deciphered/encoded ready for download.
+    video.audioStreams  ([object]) A user friendly extraction of the audio streams with urls deciphered/encoded ready for download.
+    video.formats       ([object]) An array of the original json streams
+    video.cancelled     (boolean) Whether the current download has been cancelled.
+    video.streamInfo    (object) A convenient object that gives index numbers and concise stream information for easy stream selection.
+    video.hasMedia      (boolean) Whether media streams are available.
+    video.timeToExpiry  (number) The number of seconds left before the media streams expire.
 
+NB Timestamps are milliseconds since the Epoch (00:00:00 GMT on 1 Jan 1970)
