@@ -35,15 +35,15 @@ An object with the following properties:
     progress:      (function) provide a download progress callback. 
 
 The progress callback, if provided, should accept two arguments, a percentage completion indicator 0-100, and the number of bytes downloaded since the last progress update. For example:
-```jp
-    let bytesDownloaded = 0;
-    await video.download({
-        progress: (prog,size)=>{
-            bytesDownloaded+=size;
-            process.stdout.write(`Progress ${Math.floor(prog)}%\r`);
-        } 
-    });
-    console.log(`\nTotal bytes downloaded: ${bytesDownloaded}`);
+```js
+let bytesDownloaded = 0;
+await video.download({
+    progress: (prog,size)=>{
+        bytesDownloaded+=size;
+        process.stdout.write(`Progress ${Math.floor(prog)}%\r`);
+    } 
+});
+console.log(`\nTotal bytes downloaded: ${bytesDownloaded}`);
 ```
 
 ## search options
@@ -98,7 +98,7 @@ object.updateOptions(newOptions);
     object.reason       (string) The reason for status NOK or ERROR.
     object.updated      (number) Timestamp of last fetch.
     object.data         (string) or [(string)] The raw YouTube data fetched.
-    object.transferred  (number) Cumulative number of bytes of incoming data. 
+    object.transferred  (number) Cumulative number of bytes of incoming data (compressed with gzip). 
 
 ## Collected metadata and media properties
 
