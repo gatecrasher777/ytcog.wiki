@@ -155,3 +155,29 @@ object.updateOptions(newOptions);
     video.timeToExpiry  (number) The number of seconds left before the media streams expire.
 
 NB Timestamps are milliseconds since the Epoch (00:00:00 GMT on 1 Jan 1970)
+
+## Player methods
+
+Session, Search, Channel and Video objects all use the Player object to make valid https requests. Principally, this is via the following methods:
+
+```js
+session.player.adapt(stream);
+``` 
+If the stream has a signatureCipher field, it will be deciphered into a valid url. Additionally if the stream.url contains an "n" parameter it will be encoded to ensure fast downloading (without it downloading/streaming can be randomly slow < 75Kb/s). 
+
+```js
+session.player.decipherFn(sig);
+```
+Deciphers the ciphered signature.
+
+```js
+session.player.ncodeFn(n);
+```
+Encodes the stream url's n parameter.
+
+```js
+session.idhashFn(id);
+```
+Creates the SAPISIDHASH strings required for logged-in innertube requests, where id is the SAPISID cookie.
+
+Note the above three functions are created at runtime from YouTube supplied javascript and can differ from session to session.
