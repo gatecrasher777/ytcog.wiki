@@ -16,7 +16,7 @@ An object with the following properties:
 
     published:     (number) Optional published timestamp (used internally).   
 
-    path: (string) path to your download folder - defaults to the current directory.
+    path:          (string) path to your download folder - defaults to the current directory.
 
     filename:      (string) your custom filename, do not include an extension. The default filename format is author_title_videoId_resolution.container.  
 
