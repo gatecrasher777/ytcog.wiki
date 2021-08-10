@@ -20,7 +20,11 @@ An object with the following properties:
 
     filename:      (string) your custom filename, do not include an extension. The default filename format is author_title_videoId_resolution.container.  
 
-    container:     (string) your desired media container: 'any' allows either pure mp4 (h264/aac) or pure webm (vp9/opus), 'mp4' allows only pure mp4 (h264/aac), 'webm' allows only pure webm (vp9/opus) and 'mkv' allows mp4, webm, mkv (vp9/acc) or mkv (mp4/opus) (default). 
+    container:     (string) your desired media container: 
+                   'any' allows either mp4 (h264/aac) or webm (vp9/opus)
+                   'mp4' prefers mp4 codecs over webm codecs
+                   'webm' prefers webm codecs over mp4 codecs, and 
+                   'mkv' uses preferred streams regardless of codecs; thus is also allows mkv (vp9/acc) or mkv (mp4/opus) (default). 
 
     videoQuality:  (string) your desired video quality: 'highest', '1080p' (default), '720p', '480p', 'medium', '360p', '240p', '144p', 'lowest', 'none' (audio only).  
 
