@@ -107,6 +107,8 @@ object.updateOptions(newOptions);
 
 ## Collected metadata and media properties
 
+### Session
+
     session.context     (object) Information YouTube collects about you. Required by all innertube requests.
     session.key         (string) The innertube api key. Required by all innertube requests. 
     session.sts         (string) Signature timestamp of the current player. 
@@ -115,9 +117,13 @@ object.updateOptions(newOptions);
     session.playerUrl   (string) Url of the current player associated with the session. 
     session.loggedIn    (boolean) Boolean of whether you are considered to be logged in or out of YouTube. It is recommended to be logged in.
 
+### Search
+
     search.videos       (array) Video class objects fetched by fetch() and continued() methods.
     search.quantity     (number) The number of video results collected
     search.page         (number) The maximum page number of collected data.
+
+### Channel
 
     channel.videos      ([Video]) Array of video objects fetched by fetch() and continued() methods.
     channel.views       (number) Number of channel views
@@ -132,6 +138,8 @@ object.updateOptions(newOptions);
     channel.tags        ([strings]) Array of tags to identify the channel contents
     channel.quantity    (number) The number of video results collected
     channel.page        (number) The maximum page number of collected data. 
+
+### Video
 
     video.channel       (string) The video's channel id
     video.duration      (number) The duration of the video in seconds.
