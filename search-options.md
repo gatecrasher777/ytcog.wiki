@@ -23,7 +23,7 @@ An object with the following properties:
                     * any                   any time
    
     items:         (string) what will be searched for:  
-                    * any                   results may containe videos, playlists or channels
+                    * any                   results may contain videos, playlists or channels
                     * videos                results must contain videos only (default)
                     * channels              results must contain channels only
                     * playlists             results must contain playlists only
@@ -33,15 +33,15 @@ An object with the following properties:
                     * any                   any length of video (default)
                     * short                 less than 4 minutes long
                     * medium                from 4 to 20 minutes long
-                    * long                  longer than 20 minues
+                    * long                  longer than 20 minutes
 
     features:      (string) additional features. Add one or more of the following in a comma separated  
                    string:
                     * live                  live videos only
-                    * 4k                    4K resoutlion only
+                    * 4k                    4K resolution only
                     * hd                    high definition only 
                     * subtitles             videos with subtitles/close captions
-                    * cc                    licenced under creative commons  
+                    * cc                    licensed under creative commons  
                     * 360                   360 degree videos only
                     * vr180                 Virtual Reality 180 videos only
                     * 3d                    3 dimensional videos only
