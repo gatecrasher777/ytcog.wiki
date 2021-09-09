@@ -10,6 +10,14 @@ const channel = ytcog.Channel(session, channelOptions);
 __session__ is an instance of a [ytcog.Session](https://github.com/gatecrasher777/ytcog/wiki/Session)  
 __channelOptions__ is a user defined object explained [below](https://github.com/gatecrasher777/ytcog/wiki/Channel#Options)  
 
+### fetch
+
+fetch() initiates the collection of metadata/results. fetch() provides the opportunity to change channel options prior to execution. fetch() will continue to fetch results until it matches or exceeds the desired quantity of results or there are no more results to collect.
+
+```js
+channel.fetch([channelOptions]);
+```
+
 ### continued
 
 continued() must be preceded by a fetch() method. continued() will fetch extra results. It can be called repeatedly.
@@ -18,20 +26,12 @@ continued() must be preceded by a fetch() method. continued() will fetch extra r
 channel.continued();
 ```
  
-### fetch
-
-fetch() initiates the collection of metadata/results. fetch() provides the opportunity to change channel options prior to execution.
-
-```js
-channel.fetch([channelOptions]);
-```
-
 ## Properties
 
 Channel objects can have the following properties. Channel objects created from results, in particular, may have many properties undefined, giving only default values, until such time as a channel.fetch() is performed on it. 
 
-    channel.status      (string) The result of the last fetch(), continued() or download() operations: Either OK,NOK or ERROR
-    channel.reason      (string) The reason for status NOK or ERROR.
+    channel.status      (string) The result of the last fetch(), continued() or download(): Either OK, NOK or ERROR
+    channel.reason      (string) The reason for status NOK or ERROR. Can report 'No results'.
     channel.updated     (number) Timestamp of last fetch.
     channel.data        (string) or [(string)] The raw YouTube data fetched.
     channel.transferred (number) Cumulative number of bytes of incoming data (compressed with gzip library). 
@@ -58,9 +58,10 @@ Channel objects can have the following properties. Channel objects created from 
 
 __channelOptions__ is an object with the following properties:
 
-#### Required:  
+#### Required:
 
-    id:            (24 character string commencing with 'UC') the channel id;  
+    id:            (24 character string commencing with 'UC') the channel id;  Required in constructor.  
+                   Can be omitted in subsequent option updates
 
 #### Optional:  
 
