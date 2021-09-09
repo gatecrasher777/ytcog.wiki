@@ -1,6 +1,51 @@
-## Search Options
+# Search
 
-An object with the following properties:
+## Methods
+
+### constructor
+
+```js
+const search = ytcog.Search(session, searchOptions);
+```
+__session__ is an instance of a [ytcog.Session](https://github.com/gatecrasher777/ytcog/wiki/Session)  
+__searchOptions__ is a user defined object explained [below](https://github.com/gatecrasher777/ytcog/wiki/Search#Options)
+
+### fetch
+
+fetch() initiates the collection of metadata/results. fetch() provides the opportunity to change channel options prior to execution. fetch() will continue to fetch results until it matches or exceeds the desired quantity of results or there are no more results to collect.
+
+```js
+search.fetch([searchOptions]);
+```
+### continued
+
+continued() must be preceded by a fetch() method. continued() will fetch extra results. It can be called repeatedly.
+
+```js
+search.continued();
+```
+ 
+## Properties
+
+Search objects can have the following properties. 
+
+    search.status       (string) The result of the last fetch(), continued() or download() operations: Either OK,NOK or ERROR
+    search.reason       (string) The reason for status NOK or ERROR.
+    search.updated      (number) Timestamp of last fetch.
+    search.data         (string) or [(string)] The raw YouTube data fetched.
+    search.transferred  (number) Cumulative number of bytes of incoming data (compressed with gzip library). 
+    search.debugOn      (boolean) default is false. Set to true to get error information in the console. 
+    search.estimated    (number) The estimated number of results that meet your search criteria.
+    search.results      ([Item]) Array of objects fetched by the last fetch()/continued() cycle. 
+    search.videos       ([Video]) Accumulated array of video objects found so far.
+    search.playlists    ([Playlist]) Accumulated array of playlist objects found so far.
+    search.channels     ([Channel]) Accumulated array of channel objects found so far.
+    search.quantity     (number) The number of results collected by the last fetch()/continued() cycle. 
+    search.page         (number) Last page number of raw data collected on the last fetch()/continued() cycle. 
+
+## Options
+
+__searchOptions__ is an object with the following properties:
 
 #### Required:  
 
