@@ -61,7 +61,7 @@ __channelOptions__ is an object with the following properties:
 #### Required:
 
     id:            (24 character string commencing with 'UC') the channel id;  Required in constructor.  
-                   Can be omitted in subsequent option updates
+                   Can be omitted in subsequent option updates.
 
 #### Optional:  
 
