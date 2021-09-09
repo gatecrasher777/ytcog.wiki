@@ -12,7 +12,7 @@ __searchOptions__ is a user defined object explained [below](https://github.com/
 
 ### fetch
 
-fetch() initiates the collection of metadata/results. fetch() provides the opportunity to change channel options prior to execution. fetch() will continue to fetch results until it matches or exceeds the desired quantity of results or there are no more results to collect.
+fetch() initiates the collection of metadata/results. fetch() provides the opportunity to change search options prior to execution. fetch() will continue to fetch results until it matches or exceeds the desired quantity of results or there are no more results to collect.
 
 ```js
 search.fetch([searchOptions]);
