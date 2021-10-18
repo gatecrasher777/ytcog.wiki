@@ -44,7 +44,7 @@ await video.imageOnline();
 
 ## Properties
 
-Search objects can have the following properties. 
+Video objects can have the following properties. 
 
     video.status        (string) The result of the last fetch(), continued() or download() operations: Either OK,NOK or ERROR
     video.reason        (string) The reason for status NOK or ERROR.
@@ -95,7 +95,7 @@ __videoOptions__ is an object with the following properties:
     filename:      (string) supply a filename without path or extension - you can use the placeholders  
                    in your filename string, such as:
 
-                    * ${audioCodec}         - aac or opus
+                    * ${audioCodec}         - aac, opus, mp3 or flac
                     * ${author}             - channel display name
                     * ${channelId}          - channel id of video
                     * ${date}               - YYYYMMDD - published date for video
@@ -111,10 +111,12 @@ __videoOptions__ is an object with the following properties:
 
     container:     (string) your desired media container: 
                     * any    no preference between mp4 (h264 with aac) or webm (vp9 with opus) (default)
-                    * mp4    prefers mp4 codecs to webm codecs
-                    * webm   prefers webm codecs to mp4 codecs
-                    * mkv    uses the most preferred streams regardless of codecs and allows mixed formats  
-                             (vp9 with aac) or (mp4 with opus). Beware: Won't play in a HTML5 video tag.
+                    * mp4    prefers mp4 codecs to webm codecs but defers to the videoQuality preference
+                    * webm   prefers webm codecs to mp4 codecs but defers to the videoQuality preference
+                    * mkv    uses the most preferred streams regardless of codecs and allows mixed video
+                             and audio formats (vp9 with aac) or (mp4 with opus)
+                    * mp3    enforces audio only and converts to an .mp3 file
+                    * flac   enforces audio only and converts to a lossless .flac file
 
     videoQuality:  (string) your desired video quality: 
                     * highest            highest possible quality (up to 4k)
@@ -159,7 +161,7 @@ __videoOptions__ is an object with the following properties:
 
 #### Example:
 
-Fetch/download with custom filename string. Want best possible quality. Don't care which codecs are used. Its for a media player. Don't need it to play in an HTML5 video tag. Embed with metadata (since the filename is obcure).
+Fetch/download with custom filename string. Want best possible quality. Don't care which codecs are used. Its for a media player. Don't need it to play in an HTML5 video tag. Embed with metadata (since the filename is obscure).
 
 ```js
 {
