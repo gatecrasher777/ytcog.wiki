@@ -177,15 +177,16 @@ Fetch/download with custom filename string. Want best possible quality. Don't ca
 
 #### Progress Callback: 
 
-The progress callback, if provided, should accept two arguments, a percentage completion indicator 0-100,  
-and the number of bytes downloaded since the last progress update. For example:
+The progress callback, if provided, can accept three arguments, a percentage completion indicator 0-100,  
+and the number of bytes downloaded since the last progress update, and the total size of the downloading media. 
+For example:
 ```js
 let bytesDownloaded = 0;
 await video.download({
-    progress: (prog,size)=>{
-        bytesDownloaded+=size;
-        process.stdout.write(`Progress ${Math.floor(prog)}%\r`);
+    progress: (prog, size, total)=>{
+        bytesDownloaded += size;
+        process.stdout.write( `Progress ${Math.floor(prog)}%  ${bytesDownloaded}/${total} bytes    \r` );
     } 
 });
-console.log(`\nTotal bytes downloaded: ${bytesDownloaded}`);
+console.log( `\nTotal bytes downloaded: ${bytesDownloaded}` );
 ```
