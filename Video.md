@@ -175,7 +175,7 @@ Fetch/download with custom filename string. Want best possible quality. Don't ca
 }
 ```
 
-#### Progress Callback: 
+### Progress Callback: 
 
 The progress callback, if provided, can accept three arguments, a percentage completion indicator 0-100,  
 and the number of bytes downloaded since the last progress update, and the total size of the downloading media. 
