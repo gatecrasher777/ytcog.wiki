@@ -77,6 +77,8 @@ Video objects can have the following properties.
     video.streamInfo    (object) A convenient object that gives index numbers and concise stream information for easy stream selection.
     video.hasMedia      (boolean) Whether media streams are available.
     video.timeToExpiry  (number) The number of seconds left before the media streams expire.
+    video.captions      ([object]) An array of caption/subtitle links/languages
+    video.defaultCaption (number) Index of the default caption track
 
 ## Options
 
@@ -151,6 +153,10 @@ __videoOptions__ is an object with the following properties:
                     * key=value           any custom key value pair (you provide key and value)
                    No metadata is embedded by default.
 
+    subtitles:     (string) create captions/subtitles .srt file(s) for downloads if available.
+                   A comma separated list of 2/3 character language codes. For example: 'en,es,ja' for
+                   English, Spanish and Japanese. Default 'none' - do not make .srt files.
+
     videoFormat:   (number) choose a specific video stream (default: -1 uses above options to rank and 
                    select video streams).  
 
@@ -161,7 +167,7 @@ __videoOptions__ is an object with the following properties:
 
 #### Example:
 
-Fetch/download with custom filename string. Want best possible quality. Don't care which codecs are used. Its for a media player. Don't need it to play in an HTML5 video tag. Embed with metadata (since the filename is obscure).
+Fetch/download with custom filename string. Want best possible quality. Don't care which codecs are used. Its for a media player. Don't need it to play in an HTML5 video tag. Embed with metadata (since the filename is obscure). Include English subtitles if available.
 
 ```js
 {
@@ -171,7 +177,8 @@ Fetch/download with custom filename string. Want best possible quality. Don't ca
     videoQuality: 'highest',
     audioQuality: 'highest',
     mediaBitrate: 'highest',
-    metadata: 'author,title,genre=sport,year=2021'
+    metadata: 'author,title,genre=sport,year=2021',
+    subtitles: 'en'
 }
 ```
 
