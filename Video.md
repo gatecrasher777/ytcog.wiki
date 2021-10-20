@@ -154,8 +154,8 @@ __videoOptions__ is an object with the following properties:
                    No metadata is embedded by default.
 
     subtitles:     (string) create captions/subtitles .srt file(s) for downloads if available.
-                   A comma separated list of 2/3 character language codes. For example: 'en,es,ja' for
-                   English, Spanish and Japanese. Default 'none' - do not make .srt files.
+                   A comma separated list of [language codes](https://github.com/gatecrasher777/ytcog/wiki/Video#language-codes). For example: 'en,es,ja' for English, Spanish
+                   Japanese. Default: 'none' - do not make .srt files.
 
     videoFormat:   (number) choose a specific video stream (default: -1 uses above options to rank and 
                    select video streams).  
@@ -202,3 +202,115 @@ await video.download({
 });
 console.log( `\nTotal bytes downloaded: ${bytesDownloaded}` );
 ```
+
+### Language codes
+
+	af  Afrikaans
+	sq  Albanian
+	am  Amharic
+	ar  Arabic
+	hy  Armenian
+	az  Azerbaijani
+	bn  Bangla
+	eu  Basque
+	be  Belarusian
+	bs  Bosnian
+	bg  Bulgarian
+	my  Burmese
+	ca  Catalan
+	ceb  Cebuano
+	zh-Hans  Chinese (Simplified)
+	zh-Hant  Chinese (Traditional)
+	co  Corsican
+	hr  Croatian
+	cs  Czech
+	da  Danish
+	nl  Dutch
+	en  English
+	eo  Esperanto
+	et  Estonian
+	fil Filipino
+	fi  Finnish
+	fr  French
+	gl  Galician
+	ka  Georgian
+	de  German
+	el  Greek
+	gu  Gujarati
+	ht  Haitian Creole
+	ha  Hausa
+	haw Hawaiian
+	iw  Hebrew
+	hi  Hindi
+	hmn Hmong
+	hu  Hungarian
+	is  Icelandic
+	ig  Igbo
+	id  Indonesian
+	ga  Irish
+	it  Italian
+	ja  Japanese
+	jv  Javanese
+	kn  Kannada
+	kk  Kazakh
+	km  Khmer
+	rw  Kinyarwanda
+	ko  Korean
+	ku  Kurdish
+	ky  Kyrgyz
+	lo  Lao
+	la  Latin
+	lv  Latvian
+	lt  Lithuanian
+	lb  Luxembourgish
+	mk  Macedonian
+	mg  Malagasy
+	ms  Malay
+	ml  Malayalam
+	mt  Maltese
+	mi  Maori
+	mr  Marathi
+	mn  Mongolian
+	ne  Nepali
+	no  Norwegian
+	ny  Nyanja
+	or  Odia
+	ps  Pashto
+	fa  Persian
+	pl  Polish
+	pt  Portuguese
+	pa  Punjabi
+	ro  Romanian
+	ru  Russian
+	sm  Samoan
+	gd  Scottish Gaelic
+	sr  Serbian
+	sn  Shona
+	sd  Sindhi
+	si  Sinhala
+	sk  Slovak
+	sl  Slovenian
+	so  Somali
+	st  Southern Sotho
+	es  Spanish
+	su  Sundanese
+	sw  Swahili
+	sv  Swedish
+	tg  Tajik
+	ta  Tamil
+	tt  Tatar
+	te  Telugu
+	th  Thai
+	tr  Turkish
+	tk  Turkmen
+	uk  Ukrainian
+	ur  Urdu
+	ug  Uyghur
+	uz  Uzbek
+	vi  Vietnamese
+	cy  Welsh
+	fy  Western Frisian
+	xh  Xhosa
+	yi  Yiddish
+	yo  Yoruba
+	zu  Zulu
