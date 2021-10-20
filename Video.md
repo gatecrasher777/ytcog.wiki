@@ -94,7 +94,7 @@ __videoOptions__ is an object with the following properties:
 
     path:          (string) path to your download folder - defaults to the current directory.
 
-    filename:      (string) supply a filename without path or extension - you can use the placeholders  
+    filename:      (string) supply a filename without path or extension - you can use ${templates}  
                    in your filename string, such as:
 
                     * ${audioCodec}         - aac, opus, mp3 or flac
@@ -149,9 +149,9 @@ __videoOptions__ is an object with the following properties:
                     * description         the video description
                     * keywords            the video keywords 
                     * published           the date published  
-                    * comment=text        any custom text comment (you provide text)
-                    * key=value           any custom key value pair (you provide key and value)
-                   No metadata is embedded by default.
+                    * key=text            any custom key and text. 
+                   In text you can use ${templates} to embed any video property, similar to filename.
+                   The default is an empty string. No metadata is embedded by default.
 
     subtitles:     (string) create captions/subtitles .srt file(s) for downloads if available.
                    A comma separated list of language codes. For example: 'en,es,ja' for English, Spanish
