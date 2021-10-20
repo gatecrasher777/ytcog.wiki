@@ -154,8 +154,8 @@ __videoOptions__ is an object with the following properties:
                    No metadata is embedded by default.
 
     subtitles:     (string) create captions/subtitles .srt file(s) for downloads if available.
-                   A comma separated list of [language codes](https://github.com/gatecrasher777/ytcog/wiki/Video#language-codes). For example: 'en,es,ja' for English, Spanish
-                   Japanese. Default: 'none' - do not make .srt files.
+                   A comma separated list of language codes. For example: 'en,es,ja' for English, Spanish
+                   Japanese. See the list below. Default: 'none' - do not make .srt files.
 
     videoFormat:   (number) choose a specific video stream (default: -1 uses above options to rank and 
                    select video streams).  
