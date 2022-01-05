@@ -101,6 +101,10 @@ Video objects can have the following properties.
     video.timeToExpiry  (number) The number of seconds left before the media streams expire.
     video.captions      ([object]) An array of caption/subtitle links/languages
     video.defaultCaption (number) Index of the default caption track
+    video.comments      ([object]) An array of comment objects
+    video.results       ([object]) An array of comments from the last call to fetchComments.
+    video.commentCount  (number) The number of comments available.
+    video.commentData   ([object]) The raw YouTube comment data fetched.
 
 ## Options
 
