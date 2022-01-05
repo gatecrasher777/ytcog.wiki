@@ -224,7 +224,7 @@ await video.download({
 });
 console.log( `\nTotal bytes downloaded: ${bytesDownloaded}` );
 ```
-### Comment Options
+## Comment Options
 
 __commentOptions__ is an object with the following properties:
 
