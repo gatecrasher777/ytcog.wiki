@@ -34,6 +34,28 @@ cancel() cancels an active download.
 video.cancel();
 ```
 
+### fetchComments
+
+fetchComments(commentOptions) collects viewer comments (if available) on the video.
+
+```js
+video.fetchComments({
+  order: 'top',
+  quantity: 20,
+  replies: false
+})
+```
+__commentOptions__ is a user defined object explained [below](https://github.com/gatecrasher777/ytcog/wiki/Video#CommentOptions)
+
+### commentsText
+
+Creates a comments .txt file based on the commentOptions (using the same destination path as video and subtitle files)
+
+```js
+video.commentsText(commentOptions)
+```
+__commentOptions__ is a user defined object explained [below](https://github.com/gatecrasher777/ytcog/wiki/Video#CommentOptions)
+
 ### imageOnline
 
 imageOnline() is an inexpensive method to check online status of a video. Check video status (reason) after execution. Either OK () or NOK (Head  request error. Status Code: 404).
@@ -202,6 +224,18 @@ await video.download({
 });
 console.log( `\nTotal bytes downloaded: ${bytesDownloaded}` );
 ```
+### Comment Options
+
+__commentOptions__ is an object with the following properties:
+
+#### Optional: 
+
+    order:         (string) top/new - Order of comments 
+
+    quantity:      (number) the minimum number of comments to collect (if available) - set to 0 download all comments.
+
+    replies:       (boolean) it true, will also collect all available replies to comments.
+    
 
 ### Language codes
 
