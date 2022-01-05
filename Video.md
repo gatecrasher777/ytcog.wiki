@@ -39,7 +39,7 @@ video.cancel();
 fetchComments(commentOptions) collects viewer comments (if available) on the video.
 
 ```js
-video.fetchComments({
+await video.fetchComments({
   order: 'top',
   quantity: 20,
   replies: false
@@ -49,10 +49,10 @@ __commentOptions__ is a user defined object explained [below](https://github.com
 
 ### commentsText
 
-Creates a comments .txt file based on the commentOptions (using the same destination path as video and subtitle files)
+video.commentsText(commentOptions) creates a comments .txt file based on the commentOptions (using the same destination path as video and subtitle files)
 
 ```js
-video.commentsText(commentOptions)
+await video.commentsText(commentOptions)
 ```
 __commentOptions__ is a user defined object explained [below](https://github.com/gatecrasher777/ytcog/wiki/Video#CommentOptions)
 
