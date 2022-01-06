@@ -234,11 +234,16 @@ __commentOptions__ is an object with the following properties:
 
 #### Optional: 
 
-    order:         (string) top/new - Order of comments 
+    filename:      (string) supply a filename without path or extension - you can use ${templates}  
+                   in your filename string as in video options. The default comments filename is:  
+                   "${author}_${datetime}_${title}_${id}_comments.txt"
 
-    quantity:      (number) the minimum number of comments to collect (if available) - set to 0 download all comments.
+    order:         (string) top/new - Order of comments. top - most popular, new - most recent. Default: top
 
-    replies:       (boolean) it true, will also collect all available replies to comments.
+    quantity:      (number) the minimum number of comments to collect (if available) - 
+                   set to 0 download all comments. Default: 20.
+
+    replies:       (boolean) if true include replies to comments.  Default: false, direct comments only.
     
 
 ### Language codes
