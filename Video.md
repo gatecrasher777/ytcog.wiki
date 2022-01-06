@@ -45,7 +45,7 @@ await video.fetchComments({
   replies: false
 })
 ```
-__commentOptions__ is a user defined object explained [below](https://github.com/gatecrasher777/ytcog/wiki/Video#CommentOptions)
+__commentOptions__ is a user defined object explained [below](https://github.com/gatecrasher777/ytcog/wiki/Video#Comment-Options)
 
 ### commentsText
 
