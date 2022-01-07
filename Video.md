@@ -64,7 +64,7 @@ video.commentsText(commentOptions) creates a comments .txt file based on the com
 ```js
 await video.commentsText(commentOptions);
 ```
-__commentOptions__ is a user defined object explained [below](https://github.com/gatecrasher777/ytcog/wiki/Video#CommentOptions)
+__commentOptions__ is a user defined object explained [below](https://github.com/gatecrasher777/ytcog/wiki/Video#comment-options)
 
 ### imageOnline
 
