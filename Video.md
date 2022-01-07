@@ -34,6 +34,16 @@ cancel() cancels an active download.
 video.cancel();
 ```
 
+### hasComments
+
+video.hasComments() returns true if the video has comments, false if there are no comments or comments are disabled. After this query, the number of comments available are given by the property video.commentCount.
+
+```js
+if (await video.hasComments()) {
+   console.log(`This video has ${video.commentCount} comments.`);
+}
+```
+
 ### fetchComments
 
 fetchComments(commentOptions) collects viewer comments (if available) on the video.
@@ -49,10 +59,10 @@ __commentOptions__ is a user defined object explained [below](https://github.com
 
 ### commentsText
 
-video.commentsText(commentOptions) creates a comments .txt file based on the commentOptions (using the same destination path as video and subtitle files)
+video.commentsText(commentOptions) creates a comments .txt file based on the commentOptions (written to the same destination path as video and subtitle files)
 
 ```js
-await video.commentsText(commentOptions)
+await video.commentsText(commentOptions);
 ```
 __commentOptions__ is a user defined object explained [below](https://github.com/gatecrasher777/ytcog/wiki/Video#CommentOptions)
 
