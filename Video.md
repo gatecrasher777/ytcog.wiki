@@ -189,9 +189,15 @@ __videoOptions__ is an object with the following properties:
                    In text you can use ${templates} to embed any video property, similar to filename.
                    The default is an empty string. No metadata is embedded by default.
 
-    subtitles:     (string) create captions/subtitles .srt file(s) for downloads if available.
+    subtitles:     (string) create captions/subtitles file(s) for downloads if available.
                    A comma separated list of language codes. For example: 'en,es,ja' for English, Spanish
-                   Japanese. See the list below. Default: 'none' - do not make .srt files.
+                   Japanese. See the list below. Default is 'none' - do not make subtitle files.
+
+    subtitleFormat: (string) choose the format(s) for your subtitle files. 
+                     * srt
+                     * ttml
+                     * vtt
+                    Default is "srt". You can add additional formats ie "srt,ttml,vtt".
 
     videoFormat:   (number) choose a specific video stream (default: -1 uses above options to rank and 
                    select video streams).  
