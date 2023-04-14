@@ -130,3 +130,6 @@ Fetch 20+ film review channels
 }
 ```
 NB: Period, Duration and Features relate only to video items. You should ensure the defaults: period: 'any', duration: 'any' and features: '' for channel and playlist searches.
+
+Tip: A good resource for YouTube search operators:
+[50+ advanced YouTube search operators](https://seosly.com/blog/youtube-search-operators/)
