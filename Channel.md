@@ -67,6 +67,7 @@ __channelOptions__ is an object with the following properties:
 
     items:         (string) items to be returned: 
                     * videos                videos from the channel
+                    * shorts                short videos from the channel (< 1 minute)
                     * playlists             playlists from the channel
                     * channels              related channels
                     * about                 extra metadata for the channel (joined date, country etc.)
@@ -122,3 +123,16 @@ Collect extra channel properties with an 'about' request
      quantity: 100
 }
 ```
+
+Tip: The most reliable way to extract all videos (of any length) after a specific date is to use a search request with the special mask: ```after:yyyy-mm-dd```. This is because some channels have "videos" only, some have "shorts" only, and some have both "videos" and "shorts". Provide a sufficiently large quantity to encompass the required timeframe.
+```js
+{
+     id: 'UCG5qGWdu8nIRZqJ_GgDwQ-w',
+     items: 'search',
+     quantity: 500,  
+     query: 'after:2023-03-31'
+}
+```
+
+Tip: A good resource for YouTube search operators:
+[50+ advanced YouTube search operators](https://seosly.com/blog/youtube-search-operators/)
