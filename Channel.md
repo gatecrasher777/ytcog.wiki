@@ -134,5 +134,5 @@ Tip: The most reliable way to extract all videos (of any length) after a specifi
 }
 ```
 
-Tip: A good resource for YouTube search operators:
+Tip: An excellent resource for YouTube search operators:
 [50+ advanced YouTube search operators](https://seosly.com/blog/youtube-search-operators/)
